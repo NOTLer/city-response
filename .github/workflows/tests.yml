@@ -1,0 +1,55 @@
+name: Tests
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: Compile Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q app.py tests
+  unit:
+    name: Test ${{ matrix.service }}
+    needs: syntax
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [incident, resource, dispatch, operation, notification]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_unit.py' -v
+        env:
+          TEST_SERVICE: ${{ matrix.service }}
+  integration:
+    name: Docker Compose integration
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start services
+        run: docker compose up --build -d --wait --wait-timeout 120
+      - name: Test successful saga and compensation
+        run: python tests/integration.py
+      - name: Save container logs
+        if: always()
+        run: docker compose logs --no-color > compose.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compose-logs
+          path: compose.log
+      - name: Stop services
+        if: always()
+        run: docker compose down -v

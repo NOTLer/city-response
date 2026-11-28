@@ -1,0 +1,29 @@
+name: Build Docker images
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Package ${{ matrix.service }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [incident, resource, dispatch]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          build-args: SERVICE_ROLE=${{ matrix.service }}
+          tags: city-response/${{ matrix.service }}-service:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+      - name: Verify service role in image
+        run: docker run --rm city-response/${{ matrix.service }}-service:${{ github.sha }} python -c 'import os; assert os.environ["ROLE"] == "${{ matrix.service }}"'
