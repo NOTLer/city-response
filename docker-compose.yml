@@ -1,0 +1,46 @@
+x-health: &health
+  test: ["CMD", "python", "-c", "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:'+os.getenv('PORT','8080')+'/health',timeout=2)"]
+  interval: 2s
+  timeout: 3s
+  retries: 30
+
+services:
+  broker:
+    build: .
+    healthcheck: *health
+    environment: { ROLE: broker, PORT: 9000 }
+  api-gateway:
+    build: .
+    healthcheck: *health
+    ports: ["18080:8080"]
+    environment: { ROLE: gateway, PORT: 8080 }
+    depends_on: [incident-service, resource-service, dispatch-service, operation-service, notification-service]
+  incident-service:
+    build: .
+    healthcheck: *health
+    environment: { ROLE: incident, DATA_DIR: /data }
+    volumes: [incident-data:/data]
+  resource-service:
+    build: .
+    healthcheck: *health
+    environment: { ROLE: resource, DATA_DIR: /data }
+    volumes: [resource-data:/data]
+  dispatch-service:
+    build: .
+    healthcheck: *health
+    environment: { ROLE: dispatch, DATA_DIR: /data }
+    volumes: [dispatch-data:/data]
+    depends_on: [broker, resource-service, operation-service]
+  operation-service:
+    build: .
+    healthcheck: *health
+    environment: { ROLE: operation, DATA_DIR: /data }
+    volumes: [operation-data:/data]
+    depends_on: [broker]
+  notification-service:
+    build: .
+    healthcheck: *health
+    environment: { ROLE: notification, DATA_DIR: /data }
+    volumes: [notification-data:/data]
+    depends_on: [broker]
+volumes: { incident-data: {}, resource-data: {}, dispatch-data: {}, operation-data: {}, notification-data: {} }
