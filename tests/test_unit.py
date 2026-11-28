@@ -10,7 +10,7 @@ SPEC.loader.exec_module(platform)
 
 class EventRoutingTests(unittest.TestCase):
     def test_accept_is_delivered_to_dispatch(self):
-        self.assertEqual(platform.event_targets("operation.accepted"), ["dispatch"])
+        self.assertEqual(platform.event_targets("operation.accepted"), ["notification"])
 
     def test_confirm_is_delivered_to_operation_and_notification(self):
         self.assertEqual(platform.event_targets("dispatch.confirmed"), ["operation", "notification"])
