@@ -1,0 +1,194 @@
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	﻿2026-11-28T07:34:05.0341047Z ##[group]Run python -m unittest discover -s tests -p 'test_unit.py' -v
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0341668Z ^[[36;1mpython -m unittest discover -s tests -p 'test_unit.py' -v^[[0m
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0383658Z shell: /usr/bin/bash -e {0}
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0383985Z env:
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0384301Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0384770Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0385259Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0385679Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0386104Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0386528Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0386899Z   TEST_SERVICE: incident
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0387171Z ##[endgroup]
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0193397Z test_service_behavior (test_unit.BusinessTests.test_service_behavior) ... ok
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0197536Z test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch) ... FAIL
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0199949Z test_complete_closes_incident_and_notifies (test_unit.EventRoutingTests.test_complete_closes_incident_and_notifies) ... ok
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0202607Z test_confirm_is_delivered_to_operation_and_notification (test_unit.EventRoutingTests.test_confirm_is_delivered_to_operation_and_notification) ... ok
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0205297Z test_unknown_event_has_no_subscribers (test_unit.EventRoutingTests.test_unknown_event_has_no_subscribers) ... ok
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0206594Z 
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0206929Z ======================================================================
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0208545Z FAIL: test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch)
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0210271Z ----------------------------------------------------------------------
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0211321Z Traceback (most recent call last):
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0218196Z   File "/home/runner/work/city-response/city-response/tests/test_unit.py", line 13, in test_accept_is_delivered_to_dispatch
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0220392Z     self.assertEqual(platform.event_targets("operation.accepted"), ["notification"])
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0221911Z AssertionError: Lists differ: ['dispatch'] != ['notification']
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0222685Z 
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0223173Z First differing element 0:
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0223930Z 'dispatch'
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0224505Z 'notification'
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0224858Z 
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0225098Z - ['dispatch']
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0225673Z + ['notification']
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0226027Z 
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0226509Z ----------------------------------------------------------------------
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0227634Z Ran 5 tests in 0.025s
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0228092Z 
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0228441Z FAILED (failures=1)
+Test incident	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.0354323Z ##[error]Process completed with exit code 1.
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	﻿2026-11-28T07:34:04.4246811Z ##[group]Run python -m unittest discover -s tests -p 'test_unit.py' -v
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4247514Z ^[[36;1mpython -m unittest discover -s tests -p 'test_unit.py' -v^[[0m
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4287083Z shell: /usr/bin/bash -e {0}
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4287460Z env:
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4287785Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4288280Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4288794Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4289239Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4289688Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4290140Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4290538Z   TEST_SERVICE: operation
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.4290824Z ##[endgroup]
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7667836Z test_service_behavior (test_unit.BusinessTests.test_service_behavior) ... ok
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7672549Z test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch) ... FAIL
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7674633Z test_complete_closes_incident_and_notifies (test_unit.EventRoutingTests.test_complete_closes_incident_and_notifies) ... ok
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7677013Z test_confirm_is_delivered_to_operation_and_notification (test_unit.EventRoutingTests.test_confirm_is_delivered_to_operation_and_notification) ... ok
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7679425Z test_unknown_event_has_no_subscribers (test_unit.EventRoutingTests.test_unknown_event_has_no_subscribers) ... ok
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7680659Z 
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7680916Z ======================================================================
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7682438Z FAIL: test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch)
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7684045Z ----------------------------------------------------------------------
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7684936Z Traceback (most recent call last):
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7692985Z   File "/home/runner/work/city-response/city-response/tests/test_unit.py", line 13, in test_accept_is_delivered_to_dispatch
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7694982Z     self.assertEqual(platform.event_targets("operation.accepted"), ["notification"])
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7696466Z AssertionError: Lists differ: ['dispatch'] != ['notification']
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7697267Z 
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7697474Z First differing element 0:
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7698018Z 'dispatch'
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7698429Z 'notification'
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7698714Z 
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7698871Z - ['dispatch']
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7699307Z + ['notification']
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7699625Z 
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7699971Z ----------------------------------------------------------------------
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7700846Z Ran 5 tests in 0.028s
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7701176Z 
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7701353Z FAILED (failures=1)
+Test operation	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7826588Z ##[error]Process completed with exit code 1.
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	﻿2026-11-28T07:34:05.0522112Z ##[group]Run python -m unittest discover -s tests -p 'test_unit.py' -v
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0525135Z ^[[36;1mpython -m unittest discover -s tests -p 'test_unit.py' -v^[[0m
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0700792Z shell: /usr/bin/bash -e {0}
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0701990Z env:
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0703112Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0705229Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0707202Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0708872Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0710542Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0712222Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0713774Z   TEST_SERVICE: dispatch
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.0714735Z ##[endgroup]
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9890743Z [DISPATCH] SAGA START | dispatchId=bd78a215-82c8-4520-9ca7-57be0fd453cc | reserve teamId=t
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9917348Z test_service_behavior (test_unit.BusinessTests.test_service_behavior) ... ok
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9923451Z test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch) ... FAIL
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9925369Z test_complete_closes_incident_and_notifies (test_unit.EventRoutingTests.test_complete_closes_incident_and_notifies) ... ok
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9927346Z test_confirm_is_delivered_to_operation_and_notification (test_unit.EventRoutingTests.test_confirm_is_delivered_to_operation_and_notification) ... ok
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9929529Z test_unknown_event_has_no_subscribers (test_unit.EventRoutingTests.test_unknown_event_has_no_subscribers) ... ok
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9930585Z 
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9930894Z ======================================================================
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9932193Z FAIL: test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch)
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9933617Z ----------------------------------------------------------------------
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9934115Z Traceback (most recent call last):
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9940654Z   File "/home/runner/work/city-response/city-response/tests/test_unit.py", line 13, in test_accept_is_delivered_to_dispatch
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9941657Z     self.assertEqual(platform.event_targets("operation.accepted"), ["notification"])
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9942295Z AssertionError: Lists differ: ['dispatch'] != ['notification']
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9942639Z 
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9942818Z First differing element 0:
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9943393Z 'dispatch'
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9943703Z 'notification'
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9943862Z 
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9943994Z - ['dispatch']
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9944262Z + ['notification']
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9944419Z 
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9944620Z ----------------------------------------------------------------------
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9945025Z Ran 5 tests in 0.020s
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9945208Z 
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.9945332Z FAILED (failures=1)
+Test dispatch	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:07.0105164Z ##[error]Process completed with exit code 1.
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	﻿2026-11-28T07:34:04.8659303Z ##[group]Run python -m unittest discover -s tests -p 'test_unit.py' -v
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8662713Z ^[[36;1mpython -m unittest discover -s tests -p 'test_unit.py' -v^[[0m
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8863365Z shell: /usr/bin/bash -e {0}
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8865012Z env:
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8866124Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8868274Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8870720Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8883491Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8885277Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8887008Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8888531Z   TEST_SERVICE: notification
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.8889630Z ##[endgroup]
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4787355Z [NOTIFICATION] EVENT IN | dispatch.confirmed | eventId=e | dispatchId=d
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4804126Z [NOTIFICATION] EVENT PROCESSED | dispatch.confirmed | eventId=e
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4804889Z [NOTIFICATION] EVENT SKIPPED | dispatch.confirmed | eventId=e | duplicate
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4812350Z test_service_behavior (test_unit.BusinessTests.test_service_behavior) ... ok
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4818698Z test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch) ... FAIL
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4820519Z test_complete_closes_incident_and_notifies (test_unit.EventRoutingTests.test_complete_closes_incident_and_notifies) ... ok
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4822584Z test_confirm_is_delivered_to_operation_and_notification (test_unit.EventRoutingTests.test_confirm_is_delivered_to_operation_and_notification) ... ok
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4824437Z test_unknown_event_has_no_subscribers (test_unit.EventRoutingTests.test_unknown_event_has_no_subscribers) ... ok
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4825510Z 
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4825841Z ======================================================================
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4827085Z FAIL: test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch)
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4828328Z ----------------------------------------------------------------------
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4829105Z Traceback (most recent call last):
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4836363Z   File "/home/runner/work/city-response/city-response/tests/test_unit.py", line 13, in test_accept_is_delivered_to_dispatch
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4837366Z     self.assertEqual(platform.event_targets("operation.accepted"), ["notification"])
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4838046Z AssertionError: Lists differ: ['dispatch'] != ['notification']
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4838370Z 
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4838520Z First differing element 0:
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4838865Z 'dispatch'
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4839130Z 'notification'
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4839278Z 
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4839399Z - ['dispatch']
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4839679Z + ['notification']
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4839841Z 
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4840053Z ----------------------------------------------------------------------
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4840479Z Ran 5 tests in 0.017s
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4840662Z 
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.4840780Z FAILED (failures=1)
+Test notification	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:06.5017237Z ##[error]Process completed with exit code 1.
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	﻿2026-11-28T07:34:04.7915981Z ##[group]Run python -m unittest discover -s tests -p 'test_unit.py' -v
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7916675Z ^[[36;1mpython -m unittest discover -s tests -p 'test_unit.py' -v^[[0m
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7956012Z shell: /usr/bin/bash -e {0}
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7956361Z env:
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7956674Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7957143Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7957856Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7958282Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7958704Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7959134Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7959507Z   TEST_SERVICE: resource
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:04.7959782Z ##[endgroup]
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1325989Z test_service_behavior (test_unit.BusinessTests.test_service_behavior) ... ok
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1330222Z test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch) ... FAIL
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1331657Z test_complete_closes_incident_and_notifies (test_unit.EventRoutingTests.test_complete_closes_incident_and_notifies) ... ok
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1333626Z test_confirm_is_delivered_to_operation_and_notification (test_unit.EventRoutingTests.test_confirm_is_delivered_to_operation_and_notification) ... ok
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1335150Z test_unknown_event_has_no_subscribers (test_unit.EventRoutingTests.test_unknown_event_has_no_subscribers) ... ok
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1335835Z 
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1336001Z ======================================================================
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1336796Z FAIL: test_accept_is_delivered_to_dispatch (test_unit.EventRoutingTests.test_accept_is_delivered_to_dispatch)
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1337726Z ----------------------------------------------------------------------
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1338212Z Traceback (most recent call last):
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1344326Z   File "/home/runner/work/city-response/city-response/tests/test_unit.py", line 13, in test_accept_is_delivered_to_dispatch
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1345311Z     self.assertEqual(platform.event_targets("operation.accepted"), ["notification"])
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1345989Z AssertionError: Lists differ: ['dispatch'] != ['notification']
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1346344Z 
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1346476Z First differing element 0:
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1346777Z 'dispatch'
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1347023Z 'notification'
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1347179Z 
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1347287Z - ['dispatch']
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1347713Z + ['notification']
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1347910Z 
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1348107Z ----------------------------------------------------------------------
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1348560Z Ran 5 tests in 0.025s
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1348734Z 
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1348841Z FAILED (failures=1)
+Test resource	Run python -m unittest discover -s tests -p 'test_unit.py' -v	2026-11-28T07:34:05.1500551Z ##[error]Process completed with exit code 1.

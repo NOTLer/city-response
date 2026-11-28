@@ -59,6 +59,8 @@ python3 tests/integration.py
 4. Сборка трёх образов: incident, resource и dispatch; проверка роли каждого образа.
 5. Публикация `ghcr.io/notler/city-response/dispatch-service` с тегами SHA коммита и `latest` после успешных проверок основной ветки.
 
+[Успешный прогон с публикацией](https://github.com/NOTLer/city-response/actions/runs/46121768031) · [Пример отказа CI при ошибке теста](https://github.com/NOTLer/city-response/actions/runs/46121783342).
+
 Секреты не хранятся в коде: публикация использует автоматически выдаваемый `GITHUB_TOKEN`. [Описание этапов, локальный запуск и доказательства прогонов](docs/cicd.md).
 
 ## Структура
