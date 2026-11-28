@@ -53,11 +53,14 @@ python3 tests/integration.py
 
 [Работающий GitHub Actions workflow](https://github.com/NOTLer/city-response/actions/workflows/cicd.yml) запускается при push в `main`, Pull Request в `main` и вручную:
 
-1. Компиляция Python.
-2. Unit-тесты в матрице пяти сервисов.
-3. Запуск семи контейнеров и интеграционные тесты; сохранение логов.
-4. Сборка трёх образов: incident, resource и dispatch; проверка роли каждого образа.
-5. Публикация `ghcr.io/notler/city-response/dispatch-service` с тегами SHA коммита и `latest` после успешных проверок основной ветки.
+| Файл | Ответственность |
+|---|---|
+| [cicd.yml](.github/workflows/cicd.yml) | События push/PR, ручной запуск и порядок Tests → Build → Publish |
+| [tests.yml](.github/workflows/tests.yml) | Компиляция Python, unit-тесты пяти сервисов, Compose и интеграционные тесты |
+| [build.yml](.github/workflows/build.yml) | Сборка трёх Docker-образов и проверка роли каждого |
+| [publish.yml](.github/workflows/publish.yml) | Публикация dispatch-service в GHCR с тегами SHA и latest |
+
+`needs` связывает этапы: при ошибке тестов сборка и публикация пропускаются. Публикация разрешена только в `main` при push или ручном запуске. Файлы этапов вызываются через `workflow_call`; во вкладке Actions это один запуск с отдельными группами Tests, Build и Publish.
 
 [Успешный прогон с публикацией](https://github.com/NOTLer/city-response/actions/runs/46121768031) · [Пример отказа CI при ошибке теста](https://github.com/NOTLer/city-response/actions/runs/46121783342).
 
@@ -66,8 +69,11 @@ python3 tests/integration.py
 ## Структура
 
 ```text
-.github/workflows/cicd.yml  — сборка, тесты и публикация
-app.py                 — серверы, бизнес-логика и брокер
+.github/workflows/cicd.yml    — события запуска и порядок этапов
+.github/workflows/tests.yml   — проверка кода и тесты
+.github/workflows/build.yml   — сборка Docker-образов
+.github/workflows/publish.yml — публикация в GHCR
+app.py                       — серверы, бизнес-логика и брокер
 ui.html                     — веб-панель Gateway
 Dockerfile                  — сборка с аргументом SERVICE_ROLE
 docker-compose.yml          — запуск всех компонентов и health checks

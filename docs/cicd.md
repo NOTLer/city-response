@@ -6,13 +6,27 @@
 
 ## Триггеры и этапы
 
-| Job | Что проверяет | Условие |
+Входной файл `cicd.yml` содержит три задания, вызывающих отдельные workflow:
+
+```text
+push / pull_request / Run workflow
+                ↓
+         Tests (tests.yml)
+                ↓ needs: tests
+         Build (build.yml)
+                ↓ needs: build
+         Publish (publish.yml)
+```
+
+| Файл | Задания внутри | Условие |
 |---|---|---|
-| build | Компиляция исходников и тестов | Push в main, PR в main, ручной запуск |
-| unit | Матрица incident, resource, dispatch, operation, notification: маршрутизация и бизнес-логика выбранного сервиса | После build |
-| integration | Compose, health checks семи контейнеров, успешная сага и компенсация | После всех unit |
-| image | Три образа с SERVICE_ROLE=incident/resource/dispatch; проверка роли внутри контейнера | После integration |
-| publish-dispatch | GHCR: dispatch-service с тегами SHA и latest | Только main после успешной упаковки |
+| [tests.yml](../.github/workflows/tests.yml) | syntax → unit (пять сервисов) → integration (семь контейнеров) | Push в main/demo/ci-failure, PR в main, ручной запуск |
+| [build.yml](../.github/workflows/build.yml) | image: матрица incident, resource, dispatch; проверка ROLE | После успешного Tests |
+| [publish.yml](../.github/workflows/publish.yml) | publish-dispatch: GHCR с тегами SHA и latest | После успешного Build, только main при push или ручном запуске |
+
+`workflow_call` делает файлы этапов вызываемыми из основного workflow. Используется [официальный механизм reusable workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows). Ссылки `./.github/workflows/...` выбирают файлы из того же коммита; checkout и теги образов тоже относятся к этому запуску. Отдельные этапы не запускаются независимо при каждом push, поэтому обход зависимости через случайный ручной запуск публикации исключён. Во вкладке Actions остаётся один прогон с группами Tests, Build и Publish.
+
+Если syntax или unit завершается ошибкой, integration пропускается, весь Tests считается неуспешным, а Build и Publish не запускаются. Ошибка сборки также блокирует Publish. При Pull Request тесты и сборка выполняются, публикация пропускается.
 
 Docker-слои кэшируются через GitHub Actions cache. Зависимости Python не кэшируются, поскольку программа использует только стандартную библиотеку. Журнал Compose сохраняется как артефакт `compose-logs` даже при ошибке тестов, окружение удаляется в `always()`.
 
@@ -44,6 +58,6 @@ docker compose down
 
 ## Демонстрация остановки после падения теста
 
-В отдельной ветке `demo/ci-failure` один unit-тест намеренно получает неверное ожидаемое значение. Для этой ветки также включён push-триггер. `build` проходит, `unit` завершается ошибкой; `integration`, `image` и `publish-dispatch` пропускаются из-за зависимостей. Код основной ветки остаётся исправным. Ветку не следует объединять с main.
+В отдельной ветке `demo/ci-failure` один unit-тест намеренно получает неверное ожидаемое значение. Для этой ветки также включён push-триггер. `Tests / Compile Python` проходит, `Tests / Test …` завершается ошибкой; интеграция, Build и Publish пропускаются из-за зависимостей. Код основной ветки остаётся исправным. Ветку не следует объединять с main.
 
 Фактические ссылки и результаты проверок зафиксированы в [verification.md](verification.md).
