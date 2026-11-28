@@ -62,7 +62,7 @@ python3 tests/integration.py
 
 `needs` связывает этапы: при ошибке тестов сборка и публикация пропускаются. Публикация разрешена только в `main` при push или ручном запуске. Файлы этапов вызываются через `workflow_call`; во вкладке Actions это один запуск с отдельными группами Tests, Build и Publish.
 
-[Успешный прогон с публикацией](https://github.com/NOTLer/city-response/actions/runs/46121768031) · [Пример отказа CI при ошибке теста](https://github.com/NOTLer/city-response/actions/runs/46121783342).
+[Успешный прогон с публикацией](https://github.com/NOTLer/city-response/actions/runs/46124266181) · [Пример отказа CI при ошибке теста](https://github.com/NOTLer/city-response/actions/runs/46124286940).
 
 Секреты не хранятся в коде: публикация использует автоматически выдаваемый `GITHUB_TOKEN`. [Описание этапов, локальный запуск и доказательства прогонов](docs/cicd.md).
 
